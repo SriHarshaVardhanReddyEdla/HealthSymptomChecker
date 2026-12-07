@@ -269,6 +269,10 @@ fun loginUser(userData: UserData, context: Context, onLoginSuccess: () -> Unit={
 
                     Toast.makeText(context, "Login Successful", Toast.LENGTH_SHORT).show()
 
+                    AppUserData.saveLoginStatus(context, true)
+                    AppUserData.saveUserName(context, dbData.name)
+                    AppUserData.saveUserEmail(context, dbData.emailId)
+
                     context.startActivity(Intent(context, HomeActivity::class.java))
 
                     onLoginSuccess.invoke()

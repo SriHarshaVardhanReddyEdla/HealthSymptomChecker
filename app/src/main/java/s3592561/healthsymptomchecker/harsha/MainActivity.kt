@@ -65,8 +65,15 @@ fun LoadingScreenCheck() {
         LoadingScreen()
     } else {
 
+        if (AppUserData.getLoginStatus(context)) {
+            context.startActivity(Intent(context, HomeActivity::class.java))
+            (context as Activity).finish()
+        }else{
             context.startActivity(Intent(context, SignInActivity::class.java))
             (context as Activity).finish()
+        }
+
+
 
     }
 }
