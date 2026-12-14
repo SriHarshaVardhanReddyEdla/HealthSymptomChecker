@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MedicalInformation
 import androidx.compose.material.icons.filled.MedicalServices
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -37,6 +38,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +46,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 // COLORS
 
@@ -77,6 +82,7 @@ fun HealthWiseHomeScreen(
     onProfileClick: () -> Unit = {},
     onHomeClick: () -> Unit = {},
     onSymptomsClick: () -> Unit = {},
+    onBMIClick: () -> Unit = {},
     onHealthInfoClick: () -> Unit = {}
 ) {
 
@@ -108,6 +114,17 @@ fun HealthWiseHomeScreen(
                     },
                     label = {
                         Text("Symptoms")
+                    }
+                )
+
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onBMIClick,
+                    icon = {
+                        Icon(Icons.Default.MonitorWeight, null)
+                    },
+                    label = {
+                        Text("BMI")
                     }
                 )
 
@@ -303,6 +320,7 @@ fun HealthWiseHomeScreen(
 
 @Composable
 fun SymptomItem(symptom: Symptom) {
+
 
     Card(
         modifier = Modifier.fillMaxWidth(),
