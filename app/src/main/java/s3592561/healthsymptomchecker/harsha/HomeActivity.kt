@@ -1,6 +1,8 @@
 package s3592561.healthsymptomchecker.harsha
 
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -26,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -79,7 +82,7 @@ class HomeActivity : ComponentActivity() {
                     onHealthInfoSearch = healthInfoViewModel::search,
                     healthInfoState = healthInfoState,
                     onHealthInfoReset = healthInfoViewModel::resetSearch,
-                    )
+                )
             }
         }
     }
@@ -98,6 +101,8 @@ private fun HealthNavHost(
 ) {
     var selectedTopic by remember { mutableStateOf<MedlinePlusTopic?>(null) }
 
+    val context = LocalContext.current
+
     NavHost(
         navController = navController,
         startDestination = HealthRoutes.Home,
@@ -107,14 +112,18 @@ private fun HealthNavHost(
                 symptoms = records.take(4).map { record ->
                     Symptom(
                         name = record.symptoms.joinToString(", "),
-                        date = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(record.recordedAtMillis)),
+                        date = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(
+                            Date(
+                                record.recordedAtMillis
+                            )
+                        ),
                     )
                 },
                 onCheckSymptoms = { navController.navigate(HealthRoutes.CheckSymptoms) },
                 onProfileClick = { navController.navigate(HealthRoutes.Profile) },
                 onHomeClick = { navController.navigateToRoot(HealthRoutes.Home) },
                 onSymptomsClick = { navController.navigateToRoot(HealthRoutes.Symptoms) },
-                onBMIClick = { navController.navigateToRoot(HealthRoutes.BMI)  },
+                onBMIClick = { navController.navigateToRoot(HealthRoutes.BMI) },
                 onHealthInfoClick = { navController.navigateToRoot(HealthRoutes.HealthInfo) },
             )
         }
@@ -129,9 +138,9 @@ private fun HealthNavHost(
 
         composable(HealthRoutes.HealthInfo) {
             HealthInfoScreen(
-                state=healthInfoState,
-                onSearch=onHealthInfoSearch,
-                onBack = { navController.navigateToRoot(HealthRoutes.Home)},
+                state = healthInfoState,
+                onSearch = onHealthInfoSearch,
+                onBack = { navController.navigateToRoot(HealthRoutes.Home) },
                 onReset = onHealthInfoReset,
                 onOpenTopic = { topic ->
                     selectedTopic = topic
@@ -158,7 +167,12 @@ private fun HealthNavHost(
         }
 
         composable(HealthRoutes.Profile) {
-            ProfileScreen(onBack = { navController.popBackStack() })
+            ProfileScreen(
+                onBack = { navController.popBackStack() },
+                onLogout = {
+                    context.startActivity(Intent(context, SignInActivity::class.java))
+                    (context as Activity).finish()
+                })
         }
 
         composable(HealthRoutes.CheckSymptoms) {

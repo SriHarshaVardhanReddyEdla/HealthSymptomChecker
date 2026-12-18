@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
@@ -68,6 +69,7 @@ private val ProfilePale = Color(0xFFE5F4ED)
 fun ProfileScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onLogout: () -> Unit,
 ) {
     val context = LocalContext.current
     val email = remember(context) { AppUserData.getUserEmail(context).orEmpty().trim() }
@@ -148,6 +150,14 @@ fun ProfileScreen(
                         IconButton(onClick = { isEditing = true; saveMessage = null }) {
                             Icon(Icons.Default.Edit, contentDescription = "Edit profile", tint = ProfileGreen)
                         }
+                    }
+
+                    IconButton(onClick = onLogout) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ExitToApp,
+                            contentDescription = "Log out",
+                            tint = ProfileInk
+                        )
                     }
                 },
             )
